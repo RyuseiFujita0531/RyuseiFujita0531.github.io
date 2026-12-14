@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fujita Ryusei | Portfolio</title>
+<meta name="description" content="Fujita Ryusei — Ritsumeikan University, College of Information Science and Engineering (ISSE Course). Research and team projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--surface2:#f6f8fa;--text:#1f2328;--muted:#59636e;--line:#dde3ea;--accent:#0969da;--accent2:#1a7f37;--r:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08090c;--surface:#14181f;--surface2:#1b2029;--text:#e6edf3;--muted:#8b949e;--line:#262d38;--accent:#58a6ff;--accent2:#3fb950}}
+:root[data-theme="dark"]{--bg:#08090c;--surface:#14181f;--surface2:#1b2029;--text:#e6edf3;--muted:#8b949e;--line:#262d38;--accent:#58a6ff;--accent2:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Inter","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+.mono{font-family:"JetBrains Mono","SF Mono",Consolas,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+header a{color:var(--muted);text-decoration:none;font-size:13.5px}header a:hover,header a.on{color:var(--accent)}
+header a.brand{color:var(--text);font-weight:700;font-size:15px}
+.left{display:flex;align-items:center;gap:10px}
+.right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.theme{width:30px;height:30px;padding:0;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;cursor:pointer}
+.theme:hover{color:var(--accent);border-color:var(--accent)}
+.theme svg{width:16px;height:16px;display:none}
+:root:not([data-theme="dark"]) .theme .ico-sun{display:block}
+:root[data-theme="dark"] .theme .ico-moon{display:block}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+.lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:1px}
+.lang button{border:0;background:none;font:inherit;font-size:12px;color:var(--muted);padding:2px 9px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--accent);color:#fff}
+.en{display:none}
+:root[data-lang="en"] .ja{display:none}
+:root[data-lang="en"] .en{display:revert}
+
+.view{display:none;padding:20px 0 48px}.view.on{display:block}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+a.card{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.kicker{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.intro{text-align:center;padding:34px 0 26px}
+.avatar{width:156px;height:156px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;background:var(--surface2);border:4px solid var(--surface);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.10)}
+.avatar.ph{display:grid;place-items:center;color:var(--muted);font-size:34px;font-weight:700;letter-spacing:.05em}
+.intro h1{margin:0 0 6px}
+.intro .role{font-size:13px;color:var(--accent);margin:0 0 12px}
+.intro .tagline{max-width:600px;margin:0 auto}
+.meta{justify-content:center;margin-top:16px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.01em}
+.tagline{color:var(--muted);font-size:14.5px;margin:0}
+.big{font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.tilehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.arrow{color:var(--muted);font-size:14px}
+a.card:hover .arrow{color:var(--accent)}
+.tile-t{font-size:18px;font-weight:650;margin:10px 0 4px}
+.tile-d{font-size:13.5px;color:var(--muted);margin:0}
+
+h2{font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}
+h2::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-right:8px;vertical-align:middle}
+.card h3{font-size:15px;margin:0 0 14px;color:var(--muted);font-weight:600}
+.lead{margin:0;font-size:14.5px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:5px}
+.tl>li{position:relative;padding:0 0 18px 20px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-7px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px solid var(--accent2)}
+.date{display:block;font-size:12px;color:var(--accent)}
+.title{display:block;font-size:16px;font-weight:600;line-height:1.45}
+.sub{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .15s ease}
+details:hover{border-color:var(--accent)}
+details[open]{grid-column:1/-1}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary .title{margin-top:6px}
+summary:hover .title{color:var(--accent)}
+details .title::after{content:" +";color:var(--muted);font-weight:400}
+details[open] .title::after{content:" −"}
+.stack{display:block;font-size:12px;color:var(--accent);margin-top:8px;line-height:1.6}
+.body{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.body p{margin:0}.body ul{margin:10px 0 0;padding-left:1.2em}
+.body a{color:var(--accent)}
+.more{margin-top:10px}
+.doc{margin-top:14px;max-height:min(84vh,820px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface2);-webkit-overflow-scrolling:touch}
+.doc img{display:block;width:100%;height:auto;cursor:zoom-in}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.zoom{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);overflow:auto;padding:52px 12px 32px;-webkit-overflow-scrolling:touch}
+.zoom.on{display:block}
+.zoom img{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto 14px;border-radius:6px}
+.zoom-x{position:fixed;top:14px;right:16px;z-index:51;width:36px;height:36px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.doc img+img{border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:var(--surface2)}
+.vid{display:block;width:100%;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:#000}
+.sec{margin-top:18px;font-size:13px;font-weight:600;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px 11px;font-size:12.5px;color:var(--muted)}
+.soon{color:var(--accent2);font-size:14px;margin:0}
+footer{padding:28px 0 48px;color:var(--muted);font-size:12.5px}
+
+@media (max-width:860px){.bento{grid-template-columns:repeat(2,1fr)}.c3,.c4,.c6{grid-column:span 2}.c2{grid-column:span 1}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.bento>*{grid-column:auto}.card,details{padding:18px}.gallery{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="left">
+<a class="brand" href="#home">Fujita Ryusei</a>
+<button class="theme" id="theme" type="button" title="Light / Dark" aria-label="Light / Dark">
+<svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+</button>
+</div>
+<div class="right">
+<nav class="mono"><a href="#about">About Me</a><a href="#works">Works</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="lang mono"><button type="button" data-lang="ja">JP</button><button type="button" data-lang="en">EN</button></div>
+</div>
+</div></header>
+<div class="wrap">
+
+<main id="v-home" class="view">
+<section class="intro">
+<div class="avatar ph" id="avatar">FR</div>
+<h1>Fujita Ryusei</h1>
+<p class="role mono"><span class="ja">立命館大学 情報理工学部 ISSEコース｜2028年3月卒業予定</span><span class="en">Ritsumeikan University, ISSE Course — graduating March 2028</span></p>
+<p class="tagline"><span class="ja">高校時代から国際学会で研究を発表し、大学では3つのチーム開発をリーダーとして進めてきました。研究では画像処理を扱っています。コンサル系のSIerを志望しています。</span><span class="en">I have presented research at international conferences since high school and led three team development projects at university. My research is in image processing. I am seeking a role at a consulting-oriented systems integrator.</span></p>
+<div class="meta chips mono"><span class="chip"><span class="ja">コンサル系SIer志望</span><span class="en">Aiming for a consulting-oriented SIer</span></span><span class="chip"><span class="ja">チームリーダー経験</span><span class="en">Team leader</span></span><span class="chip"><span class="ja">国際学会発表</span><span class="en">Conference speaker</span></span></div>
+</section>
+<div class="bento">
+<div class="card c2">
+<div class="kicker mono">Presentations</div>
+<div class="big">3</div>
+<p class="tile-d"><span class="ja">国際サイエンスフェア・学会での発表（最年少発表を含む）</span><span class="en">At international science fairs and conferences, once as the youngest presenter</span></p>
+</div>
+<div class="card c2">
+<div class="kicker mono">Team projects</div>
+<div class="big">3</div>
+<p class="tile-d"><span class="ja">すべてリーダーとして参加</span><span class="en">Led every one of them</span></p>
+</div>
+<div class="card c2">
+<div class="kicker mono">English</div>
+<div class="big">850</div>
+<p class="tile-d"><span class="ja">TOEIC L&amp;R。英検準1級、ドイツ在住経験あり</span><span class="en">TOEIC L&amp;R. EIKEN Pre-1, and three years living in Germany</span></p>
+</div>
+<div class="card c6">
+<div class="kicker mono">Certificates</div>
+<div class="chips mono"><span class="chip"><span class="ja">基本情報技術者試験（FE）</span><span class="en">FE</span></span><span class="chip">G<span class="ja">検定</span><span class="en"> test</span></span><span class="chip">TOEIC L&amp;R 850</span><span class="chip"><span class="ja">英検準1級</span><span class="en">EIKEN Pre-1</span></span></div>
+</div>
+</div>
+</main>
+
+<main id="v-about" class="view">
+<h2>About Me</h2>
+<div class="bento">
+<div class="card c6">
+<h3>Profile</h3>
+<p class="lead ja">立命館大学 情報理工学部で学んでいます（2028年3月卒業予定）。高校時代から国際的なサイエンスフェアで研究発表を重ね、大学ではチーム開発に取り組んできました。コンサル系のSIerを志望しています。</p>
+<p class="lead en">I study at the College of Information Science and Engineering, Ritsumeikan University (expected graduation: March 2028). I presented research at international science fairs throughout high school, and have led team development projects at university. I am looking for a role at a consulting-oriented systems integrator (SIer).</p>
+</div>
+<div class="card c4">
+<h3>My History</h3>
+<ul class="tl">
+<li><span class="date mono"><span class="ja">2010年 – 2013年</span><span class="en">2010 – 2013</span></span><span class="title"><span class="ja">ドイツ・デュッセルドルフ在住</span><span class="en">Lived in Düsseldorf, Germany</span></span><span class="sub"><span class="ja">デュッセルドルフ日本人学校に通学</span><span class="en">Attended the Japanese School in Düsseldorf</span></span></li>
+<li><span class="date mono"><span class="ja">2021年4月 – 2024年3月</span><span class="en">Apr 2021 – Mar 2024</span></span><span class="title"><span class="ja">立命館高校 SSGコース</span><span class="en">Ritsumeikan High School, SSG Course</span></span><span class="sub"><span class="ja">入学・卒業</span><span class="en">Enrolled and graduated</span></span></li>
+<li><span class="date mono"><span class="ja">2024年4月 – 2028年3月（卒業予定）</span><span class="en">Apr 2024 – Mar 2028 (expected)</span></span><span class="title"><span class="ja">立命館大学 情報理工学部 情報理工学科</span><span class="en">Ritsumeikan University, College of Information Science and Engineering</span></span><span class="sub"><span class="ja">ISSEコース（Information Systems Science and Engineering Course）入学</span><span class="en">Information Systems Science and Engineering (ISSE) Course</span></span></li>
+<li><span class="date mono"><span class="ja">2024年4月</span><span class="en">Apr 2024</span></span><span class="title"><span class="ja">ベネッセ個別指導学院株式会社</span><span class="en">Benesse Kobetsu Shido Gakuin Co., Ltd.</span></span><span class="sub"><span class="ja">アルバイト</span><span class="en">Part-time</span></span></li>
+<li><span class="date mono"><span class="ja">2025年4月 – 2025年10月</span><span class="en">Apr 2025 – Oct 2025</span></span><span class="title"><span class="ja">2025年日本国際博覧会 JAXAブース</span><span class="en">Expo 2025 Osaka, Kansai, Japan — JAXA booth</span></span><span class="sub"><span class="ja">アルバイト</span><span class="en">Part-time</span></span></li>
+<li><span class="date mono"><span class="ja">2025年7月</span><span class="en">Jul 2025</span></span><span class="title"><span class="ja">ライフイズテック株式会社</span><span class="en">Life is Tech, Inc.</span></span><span class="sub"><span class="ja">アルバイト</span><span class="en">Part-time</span></span></li>
+<li><span class="date mono"><span class="ja">2026年6月</span><span class="en">Jun 2026</span></span><span class="title"><span class="ja">株式会社COIN</span><span class="en">COIN Inc.</span></span><span class="sub"><span class="ja">長期インターン</span><span class="en">Long-term internship</span></span></li>
+</ul>
+</div>
+<div class="card c2">
+<h3>Certificates</h3>
+<ul class="tl">
+<li><span class="date mono"><span class="ja">2025年10月</span><span class="en">Oct 2025</span></span><span class="title"><span class="ja">TOEIC L&amp;R 850点</span><span class="en">TOEIC L&amp;R 850</span></span></li>
+<li><span class="date mono"><span class="ja">2026年3月</span><span class="en">Mar 2026</span></span><span class="title"><span class="ja">基本情報技術者試験（FE）</span><span class="en">Fundamental Information Technology Engineer Examination (FE)</span></span></li>
+<li><span class="date mono"><span class="ja">2026年9月</span><span class="en">Sep 2026</span></span><span class="title"><span class="ja">G検定</span><span class="en">JDLA Deep Learning for GENERAL (G test)</span></span></li>
+<li><span class="date mono"><span class="ja">2026年10月</span><span class="en">Oct 2026</span></span><span class="title"><span class="ja">英検準1級</span><span class="en">EIKEN Grade Pre-1</span></span></li>
+</ul>
+</div>
+</div>
+</main>
+
+<main id="v-works" class="view">
+<h2>Works</h2>
+<div class="bento">
+
+<details class="c3"><summary><span class="date mono"><span class="ja">2023年9月</span><span class="en">Sep 2023</span></span><span class="title"><span class="ja">ASMSISF（オーストラリア）</span><span class="en">ASMSISF (Australia)</span></span><span class="sub"><span class="ja">大学の先生との共同研究を発表</span><span class="en">Presented joint research with a university professor</span></span><span class="stack mono"><span class="ja">フレーム間差分画像処理 / 座席ROI解析 / OpenCV</span><span class="en">Frame-differencing image processing / Per-seat ROI analysis / OpenCV</span></span></summary>
+<div class="body">
+<p class="ja">Australian Science &amp; Mathematics School International Science Fair で、高校3年生のときに発表しました。大学の先生との共同研究で、個人研究「高校教室における生徒状況推定システム」の最初の発表の場です。顔認識を使わず、プライバシーに配慮しながら出欠確認と教室全体の活動量の可視化を行い、教員の負担軽減を目指しています。</p>
+<p class="en">Presented at the Australian Science &amp; Mathematics School International Science Fair in my third year of high school. Carried out jointly with a university professor, this was the first presentation of my research, "Development of a Student Status Estimation System for High School Classrooms." It tracks attendance and visualizes overall class activity without facial recognition, protecting privacy while reducing teachers' workload.</p>
+<ul class="ja"><li>課題：教員の長時間労働、顔認識によるプライバシーの懸念、アンケートだけでは授業ごとの動きの違いが客観的に分からないこと</li><li>出欠推定：座席ごとのROI内の輝度差分を、しきい値と比較して判定</li><li>活動量の可視化：教室全体のフレーム間差分を、授業のフェーズごとに比較</li><li>検証：立命館大学BKCの演習室で、被験者25名・3時間の模擬授業（4フェーズ）を撮影（iPhone 12、1920×1080、30 FPS）し、VASアンケートも実施</li></ul>
+<ul class="en"><li>Problems: teacher overwork; privacy concerns around facial recognition; questionnaires alone cannot objectively capture how activity differs between session types</li><li>Attendance: luminance differences within per-seat ROIs are compared against a threshold</li><li>Activity visualization: frame differences across the classroom are compared by session phase</li><li>Evaluation: a 3-hour, 4-phase mock class with 25 participants at Ritsumeikan University BKC, recorded on an iPhone 12 (1920×1080, 30 FPS), with a VAS questionnaire</li></ul>
+<p class="sec">Photos</p>
+<div class="gallery"><img src="ASMSISF1.jpg" alt="ASMSISF poster session" loading="lazy"><img src="ASMSISF2.jpg" alt="ASMSISF venue" loading="lazy"></div>
+<p class="sec">Poster</p>
+<div class="doc"><img src="poster_ASMSISF.jpg" alt="ASMSISF poster" loading="lazy"></div>
+<p class="hint"><span class="ja">※ ポスターをクリックすると大きく表示されます</span><span class="en">Click the poster to view it larger</span></p>
+<p class="more"><a href="https://github.com/user-attachments/files/35790303/ASMSISF_Poster.pdf" target="_blank" rel="noopener"><span class="ja">発表ポスター（PDF）</span><span class="en">Presentation poster (PDF)</span></a></p>
+</div></details>
+
+<details class="c3"><summary><span class="date mono"><span class="ja">2023年11月</span><span class="en">Nov 2023</span></span><span class="title">JSSF</span><span class="sub"><span class="ja">世界の高校生が集まるサイエンスフェアで幹部を担当し、研究を発表</span><span class="en">Served as an executive at an international high school science fair and presented research</span></span><span class="stack mono"><span class="ja">フレーム間差分画像処理 / 座席ROI解析 / OpenCV / 分光器によるスペクトル観測</span><span class="en">Frame-differencing image processing / Per-seat ROI analysis / OpenCV / Spectroscopic observation</span></span></summary>
+<div class="body">
+<p class="ja">Japan Super Science Fair。運営の幹部としてScience部署の部署長を務め、ゲストスピーカーの招待や、参加者が協力しあって競い合うプロジェクトを担当しました。あわせて、立命館高校在学中の個人研究「高校教室における生徒状況推定システム」と、韓国の Korea Science Academy of KAIST との共同研究を発表しました。個人研究は、同年9月のASMSISFで発表したものと同じ内容です（詳細は上の項目）。</p>
+<p class="en">Japan Super Science Fair. As an executive of the event, I headed the Science department, which invited guest speakers and ran a project where participants cooperated while competing. I also presented both my individual research, "Development of a Student Status Estimation System for High School Classrooms," and joint research with Korea Science Academy of KAIST. The individual research is the same work presented at ASMSISF that September (details above).</p>
+<p class="sec"><span class="ja">Science部署の活動の様子</span><span class="en">Science department activity</span></p>
+<video class="vid" src="JSSFActivity.mp4" poster="JSSFActivity_poster.jpg" controls playsinline preload="metadata"></video>
+<p class="sec"><span class="ja">KSAとの共同研究：太陽放射と近くの天体の反射スペクトルの比較</span><span class="en">Joint research with KSA: Comparing solar radiation with the reflection spectra of nearby celestial bodies</span></p>
+<p class="ja">立命館高校とKSAの生徒による共同研究で、共同研究者の一人として参加しました。天体の光は太陽光の反射なので、両者のスペクトルを比べれば、岩石を直接採取しなくても望遠鏡と分光器だけで天体表面の組成を推定できるのではないか、という発想の研究です。KSAの生徒と対面でテーマを決め、KSAと立命館でそれぞれ観測し、結果を共有して分析しました。</p>
+<p class="en">A joint study by students of Ritsumeikan High School and KSA, in which I took part as one of the co-researchers. Because light from celestial bodies is reflected sunlight, comparing the two spectra might let us estimate a body's surface composition with only a telescope and a spectrometer, without collecting rock samples. We chose the theme together with the KSA students in person, observed separately at KSA and Ritsumeikan, and shared and analyzed the results.</p>
+<ul class="ja"><li>観測：カセグレン式の天体望遠鏡に光ファイバーと分光器（Flame-S）をつなぎ、光を定量化。グラフはExcelで作成</li><li>結果：太陽と月のスペクトルを重ねて比較すると、形は異なり、いくつかの吸収点は共通。月のスペクトルは太陽より小さい</li><li>考察：400〜500nmの吸収は月面の斜長石、600nm付近は酸化した玄武岩の影響と考えた</li><li>限界：太陽と月は同じ日の観測ではなく、大気汚染などの影響も受けている</li></ul>
+<ul class="en"><li>Observation: a Cassegrain telescope connected via optical fiber to a spectrometer (Flame-S) to quantify the light; graphs made in Excel</li><li>Result: overlaying the solar and lunar spectra showed different shapes with some shared absorption points; the lunar spectrum was smaller than the solar one</li><li>Discussion: we attributed absorption at 400–500 nm to plagioclase on the lunar surface, and the feature near 600 nm to oxidized basalt</li><li>Limitations: the Sun and Moon were not observed on the same day, and the results are affected by factors such as air pollution</li></ul>
+<p class="sec">Photos</p>
+<div class="gallery"><img src="JSSFPosterOfMine.jpg" alt="With my poster at JSSF" loading="lazy"><img src="JSSFPosterWithKSA.jpg" alt="With the KSA joint research team" loading="lazy"><img src="JSSFPosterArea.jpg" alt="JSSF poster area" loading="lazy"></div>
+<p class="sec">Poster</p>
+<div class="doc"><img src="poster_JSSF.jpg" alt="JSSF poster" loading="lazy"></div>
+<p class="sec"><span class="ja">KSAとの共同研究のポスター</span><span class="en">Joint research poster with KSA</span></p>
+<div class="doc"><img src="JSSF_KSA_Poster.jpg" alt="KSA joint research poster" loading="lazy"></div>
+<p class="hint"><span class="ja">※ ポスターをクリックすると大きく表示されます</span><span class="en">Click the poster to view it larger</span></p>
+<p class="more"><a href="https://github.com/user-attachments/files/35790184/Fujita.Ryusei.posterJSSF.pdf" target="_blank" rel="noopener"><span class="ja">発表ポスター（PDF）</span><span class="en">Presentation poster (PDF)</span></a><br><a href="JSSF_KSA_Poster.pdf" target="_blank" rel="noopener"><span class="ja">KSAとの共同研究ポスター（PDF）</span><span class="en">Joint research poster with KSA (PDF)</span></a></p>
+</div></details>
+
+<details class="c3"><summary><span class="date mono"><span class="ja">2024年8月</span><span class="en">Aug 2024</span></span><span class="title"><span class="ja">AISI3S（シンガポール）</span><span class="en">AISI3S (Singapore)</span></span><span class="sub"><span class="ja">国際学会AISI3Sで、最年少で発表</span><span class="en">Presented at the AISI3S international conference as the youngest presenter</span></span><span class="stack mono"><span class="ja">30秒移動平均の時系列解析 / 心拍数データとの比較</span><span class="en">30-second moving average time-series analysis / Comparison with heart rate data</span></span></summary>
+<div class="body">
+<p class="ja">1st International Conference on AI Sensors and 10th International Symposium on Sensor Science（2024年8月1〜4日、シンガポール）で、大学1年生のときに発表しました。ASMSISF・JSSFで発表した研究を、次の点で発展させています。</p>
+<p class="en">Presented at the 1st International Conference on AI Sensors and the 10th International Symposium on Sensor Science (August 1–4, 2024, Singapore) in my first year of university. It extends the research presented at ASMSISF and JSSF in the following ways.</p>
+<ul class="ja"><li>出欠判定を自動化。授業冒頭の挙手・首振りの映像から有効16秒間を抜き出して判定し、検出率100%・欠席4座席の特定を達成</li><li>活動量を時系列で扱い、フレーム間輝度差分の30秒移動平均を算出</li><li>生体データとの照らし合わせを追加。心拍数（Polar Verity Sense）の30秒移動平均と比較し、実習セッションなどの変化を追跡</li><li>模擬授業ではなく実際の授業で検証。立命館中高 Media Lab 1 で、高校生36名・1時間の授業をiPhone 13×3台で撮影</li><li>TAの巡回や隣接座席の動きが差分値に与える影響を検討</li></ul>
+<ul class="en"><li>Automated the attendance decision: an effective 16-second window is extracted from footage of students waving or shaking their heads at the start of class, reaching 100% detection and identifying 4 empty seats</li><li>Treats activity as a time series, computing a 30-second moving average of frame-to-frame luminance differences</li><li>Adds a comparison with biometric data: 30-second moving averages of heart rate (Polar Verity Sense) track shifts such as practical sessions</li><li>Evaluated in a real class rather than a mock one: a 1-hour class of 36 high school students at Media Lab 1, Ritsumeikan Junior and Senior High School, recorded with three iPhone 13s</li><li>Examined how TA movement and motion in neighboring seats affect the difference values</li></ul>
+<p class="sec">Photos</p>
+<div class="gallery"><img src="AISI3SPoster.jpg" alt="With my poster at AISI3S" loading="lazy"><img src="AISI3S.jpg" alt="AISI3S venue" loading="lazy"><img src="AISI3SNUSLogo.jpg" alt="NUS campus" loading="lazy"></div>
+<p class="sec">Poster</p>
+<div class="doc"><img src="poster_AISI3S.jpg" alt="AISI3S poster" loading="lazy"></div>
+<p class="hint"><span class="ja">※ ポスターをクリックすると大きく表示されます</span><span class="en">Click the poster to view it larger</span></p>
+<p class="more"><a href="https://github.com/user-attachments/files/35790198/Singapore_Poster_Final.pdf" target="_blank" rel="noopener"><span class="ja">発表ポスター（PDF）</span><span class="en">Presentation poster (PDF)</span></a></p>
+</div></details>
+
+<details class="c3"><summary><span class="date mono"><span class="ja">2024年12月</span><span class="en">Dec 2024</span></span><span class="title">Physics Classroom（PBL2）</span><span class="sub"><span class="ja">中高生向けのVR物理学習アプリ</span><span class="en">A VR physics learning app for junior and senior high school students</span></span><span class="stack mono">Unity 2022.3.62f3 / C# / Meta Quest 3 / Meta Movement SDK / XR Interaction Toolkit</span></summary>
+<div class="body">
+<p class="ja"><b style="color:var(--text)">3人チームのリーダー</b>として開発しました。教科書の2D図解では捉えにくい3D空間での力学現象をVRで再現し、現象と数式のつながりを体感できます。</p>
+<p class="en">Built as <b style="color:var(--text)">the leader of a three-person team</b>. It recreates, in VR, the 3D mechanics that are hard to grasp from 2D textbook diagrams, letting learners feel the connection between the phenomenon and the equations.</p>
+<ul class="ja"><li>課題：奥行きのある運動をイメージしにくいこと、公式とパラメータ変化が直感的に結びつかないこと、観察と理解の確認が分断されていること</li><li>物理シミュレーション：自由落下、等速直線運動、放物運動（角度・初速を変えて軌道をリアルタイムで観察）</li><li>クイズ：観察の直後に、VR空間内のUIで回答</li><li>メインメニューから各シーンへ遷移</li></ul>
+<ul class="en"><li>Problems: motion with depth is hard to picture; formulas do not connect intuitively to parameter changes; observing and checking understanding are separated</li><li>Physics simulations: free fall, uniform linear motion, and projectile motion (change the angle and initial speed and watch the trajectory in real time)</li><li>Quiz: answer on an in-VR UI right after observing</li><li>Navigation from a main menu to each scene</li></ul>
+<div class="doc"><img src="poster_PBL2.jpg" alt="PBL2 poster" loading="lazy"></div>
+<p class="hint"><span class="ja">※ ポスターをクリックすると大きく表示されます</span><span class="en">Click the poster to view it larger</span></p>
+<p class="more"><a href="https://github.com/user-attachments/files/35785589/PBL2.pdf" target="_blank" rel="noopener"><span class="ja">発表ポスター（PDF）</span><span class="en">Presentation poster (PDF)</span></a></p>
+</div></details>
+
+<details class="c3"><summary><span class="date mono"><span class="ja">2025年7月</span><span class="en">Jul 2025</span></span><span class="title">Stray Cat Re-ID（PBL3）</span><span class="sub"><span class="ja">野良猫の個体識別と処置履歴を管理するシステム</span><span class="en">A system for re-identifying stray cats and managing their treatment records</span></span><span class="stack mono">React Native (Expo) / Python (Flask) / TensorFlow・Keras / Ultralytics YOLO / OpenCV</span></summary>
+<div class="body">
+<p class="ja"><b style="color:var(--text)">プロジェクトリーダー兼マネジメント</b>として参加しました。TNR（捕獲・不妊去勢手術・元の場所へ戻す活動）後の猫への重複した医療処置を防ぐため、AIによる個体識別と医療履歴管理を組み合わせたモバイル＆Webシステムです。15週間のPBLで、関西圏のボランティア・動物病院・TNR団体を想定して開発しました。</p>
+<p class="en">I took part as <b style="color:var(--text)">project leader and manager</b>. To prevent duplicate medical treatment of cats after TNR (trap, neuter, return), this mobile and web system combines AI re-identification with medical record management. It was built over a 15-week PBL course for volunteers, animal hospitals, and TNR groups in the Kansai region.</p>
+<ul class="ja"><li>課題：処置済みの猫が誤って再捕獲されること、関係者間で処置履歴をリアルタイムに共有しにくいこと、見た目が似た猫の目視識別が難しいこと</li><li>個体識別：YOLOで顔を検出・切り出し、Siamese Network（EfficientNetB3）の128次元特徴量をユークリッド距離で照合（しきい値0.4、テスト精度69.4%、250匹・1,880枚）</li><li>自動登録は行わず、未登録の猫は管理者承認制の登録フローへ</li><li>年齢・ワクチン接種歴・手術歴・ステータスなどの医療履歴を管理</li><li>ボランティア・動物病院・管理者の3権限、APIキー認証、統計ダッシュボード、監査ログ</li></ul>
+<ul class="en"><li>Problems: already-treated cats get recaptured; records are hard to share between parties in real time; similar-looking cats are hard to tell apart by eye</li><li>Re-identification: YOLO detects and crops the face, and 128-dimensional features from a Siamese network (EfficientNetB3) are matched by Euclidean distance (threshold 0.4, test accuracy 69.4%, 250 cats / 1,880 images)</li><li>No automatic registration; unregistered cats go through an admin-approved flow</li><li>Manages medical records such as age, vaccination history, surgery history, and status</li><li>Three roles (volunteer, animal hospital, admin), API key authentication, an analytics dashboard, and audit logs</li></ul>
+<p class="more"><span class="ja">その他の技術：Siamese Network（EfficientNetB3 / VGG16 / MobileNetV2）、NumPy / Pandas / Matplotlib / scikit-learn、expo-camera / expo-image-picker</span><span class="en">Other technologies: Siamese Network (EfficientNetB3 / VGG16 / MobileNetV2), NumPy / Pandas / Matplotlib / scikit-learn, expo-camera / expo-image-picker</span></p>
+<p class="more"><a href="https://xknt21.github.io/" target="_blank" rel="noopener"><span class="ja">プロジェクトドキュメントサイト</span><span class="en">Project documentation site</span></a></p>
+</div></details>
+
+<details class="c3"><summary><span class="date mono"><span class="ja">2025年11月</span><span class="en">Nov 2025</span></span><span class="title">UniTime（PBL4）</span><span class="sub"><span class="ja">立命館大生向け 自動週間時間割生成Webアプリ</span><span class="en">A web app that automatically generates weekly timetables for Ritsumeikan students</span></span><span class="stack mono">React 19 / Vite / Python (FastAPI) / MySQL / SQLAlchemy</span></summary>
+<div class="body">
+<p class="ja">5人チーム（Group B）で開発したフルスタックのWebアプリで、<b style="color:var(--text)">プロジェクトリーダー兼マネジメント</b>を担当しました。希望の授業時間帯・試験日程・空き曜日・授業形態・担当教員などを入力するだけで、時間の重複がない週間時間割を自動生成します。汎用ツールでは手作業になりがちな時間割づくりの負担を減らすために企画しました。</p>
+<p class="en">A full-stack web app built by a five-person team (Group B), where I served as <b style="color:var(--text)">project leader and manager</b>. Enter preferred class times, exam dates, free weekdays, class formats and instructors, and it generates a conflict-free weekly timetable. We planned it to cut the manual work that general-purpose tools leave behind.</p>
+<ul class="ja"><li>課題：汎用ツールは履修計画向けではなく手作業が多いこと、複数の制約を同時に満たす時間割づくりの負担が大きいこと</li><li>条件を変えて何度でも再生成でき、複数の時間割を保存・閲覧・削除、PNG・JPG・PDF・CSVで出力・印刷</li><li>アカウント登録・ログイン、学期ごとの科目データの管理</li><li>3層のクライアント・サーバー構成と、RESTful JSON API</li></ul>
+<ul class="en"><li>Problems: general-purpose tools are not built for course planning and demand manual work; meeting several constraints at once is a heavy load</li><li>Regenerate as often as you like with different conditions; save, view and delete multiple timetables; export and print as PNG, JPG, PDF or CSV</li><li>Account registration and login; course data managed by term</li><li>A three-tier client-server architecture with a RESTful JSON API</li></ul>
+<p class="more"><span class="ja">その他の技術：Uvicorn / Pydantic / PyMySQL / html2canvas / jsPDF / ESLint / Git / GitHub</span><span class="en">Other technologies: Uvicorn / Pydantic / PyMySQL / html2canvas / jsPDF / ESLint / Git / GitHub</span></p>
+<p class="more"><a href="https://github.com/user-attachments/files/35786669/PBL4FinalReport_GroupB.pdf" target="_blank" rel="noopener"><span class="ja">最終報告書（PDF：要件定義・UML設計・評価テスト）</span><span class="en">Final report (PDF: requirements, UML design, evaluation tests)</span></a></p>
+</div></details>
+
+</div>
+</main>
+
+<main id="v-research" class="view">
+<h2>Research</h2>
+<div class="bento">
+<div class="card c6"><p class="soon mono">Coming soon</p></div>
+</div>
+</main>
+
+<main id="v-skills" class="view">
+<h2>Skills</h2>
+<div class="bento">
+<div class="card c2"><h3>Languages</h3><div class="chips mono"><span class="chip">Python</span><span class="chip">C#</span><span class="chip">JavaScript</span></div></div>
+<div class="card c4"><h3>Frameworks</h3><div class="chips mono"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">React Native (Expo)</span><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Unity</span></div></div>
+<div class="card c4"><h3>AI / ML</h3><div class="chips mono"><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Ultralytics YOLO</span><span class="chip">OpenCV</span><span class="chip">Siamese Network (EfficientNetB3)</span></div></div>
+<div class="card c2"><h3>Database</h3><div class="chips mono"><span class="chip">MySQL</span><span class="chip">SQLAlchemy</span></div></div>
+<div class="card c3"><h3>Image Processing</h3><div class="chips mono"><span class="chip">OpenCV</span><span class="chip"><span class="ja">フレーム間差分</span><span class="en">Frame differencing</span></span><span class="chip"><span class="ja">ROI解析</span><span class="en">ROI analysis</span></span></div></div>
+<div class="card c3"><h3>Data</h3><div class="chips mono"><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">scikit-learn</span></div></div>
+<div class="card c4"><h3>XR</h3><div class="chips mono"><span class="chip">Meta Quest 3</span><span class="chip">Meta Movement SDK</span><span class="chip">XR Interaction Toolkit</span></div></div>
+<div class="card c2"><h3>Tools</h3><div class="chips mono"><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+<div class="card c6"><h3><span class="ja">語学力</span><span class="en">Languages</span></h3><div class="chips mono"><span class="chip"><span class="ja">日本語（ネイティブ）</span><span class="en">Japanese (native)</span></span><span class="chip"><span class="ja">英検準1級</span><span class="en">EIKEN Grade Pre-1</span></span><span class="chip">TOEIC L&amp;R 850</span></div></div>
+</div>
+</main>
+
+<main id="v-contact" class="view">
+<h2>Contact</h2>
+<div class="bento">
+<a class="card c3" href="https://github.com/Gomibako0531" target="_blank" rel="noopener">
+<div class="tilehead"><span class="kicker mono">GitHub</span><span class="arrow mono">↗</span></div>
+<p class="tile-t">Gomibako0531</p>
+<p class="tile-d"><span class="ja">開発したプロジェクトを公開しています</span><span class="en">Repositories for the projects above</span></p>
+</a>
+<a class="card c3" href="https://www.linkedin.com/in/ryusei-fujita" target="_blank" rel="noopener">
+<div class="tilehead"><span class="kicker mono">LinkedIn</span><span class="arrow mono">↗</span></div>
+<p class="tile-t">ryusei-fujita</p>
+<p class="tile-d"><span class="ja">経歴や活動を発信しています</span><span class="en">Profile and updates</span></p>
+</a>
+</div>
+</main>
+
+<footer class="wrap mono">© 2026 Fujita Ryusei</footer>
+</div>
+<div class="zoom" id="zoom"><button class="zoom-x" id="zoomx" type="button" aria-label="Close">×</button><div id="zoomin"></div></div>
+<script>
+(function(){
+var root=document.documentElement;
+var ids=['home','about','works','research','skills','contact'];
+function route(){
+var h=(location.hash||'').slice(1);
+if(ids.indexOf(h)<0)h='home';
+ids.forEach(function(i){document.getElementById('v-'+i).classList.toggle('on',i===h)});
+document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+window.scrollTo(0,0);
+}
+function setLang(l){
+root.setAttribute('data-lang',l);
+root.setAttribute('lang',l==='en'?'en':'ja');
+document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===l)});
+try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(function(b){
+b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))});
+});
+var saved='ja';
+try{var s=localStorage.getItem('lang');if(s==='en'||s==='ja')saved=s}catch(e){}
+setLang(saved);
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var mq=window.matchMedia('(prefers-color-scheme: dark)');
+var th=read('theme');
+root.setAttribute('data-theme',(th==='light'||th==='dark')?th:(mq.matches?'dark':'light'));
+if(mq.addEventListener){mq.addEventListener('change',function(e){var s=read('theme');if(s!=='light'&&s!=='dark')root.setAttribute('data-theme',e.matches?'dark':'light')})}
+document.getElementById('theme').addEventListener('click',function(){
+var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+root.setAttribute('data-theme',next);store('theme',next);
+});
+var zoom=document.getElementById('zoom'),zi=document.getElementById('zoomin');
+function openZoom(doc,clicked){
+zi.innerHTML='';var target=null;
+Array.prototype.forEach.call(doc.querySelectorAll('img'),function(im){
+var c=document.createElement('img');c.src=im.getAttribute('src');c.alt=im.alt||'';zi.appendChild(c);
+if(im===clicked)target=c;
+});
+zoom.classList.add('on');document.body.style.overflow='hidden';zoom.scrollTop=0;
+if(target)setTimeout(function(){zoom.scrollTop=Math.max(0,target.offsetTop-40)},0);
+}
+function closeZoom(){zoom.classList.remove('on');zi.innerHTML='';document.body.style.overflow=''}
+document.addEventListener('click',function(e){
+if(!e.target||!e.target.closest)return;
+var im=e.target.closest('.doc img, .gallery img');
+if(im)openZoom(im.closest('.doc, .gallery'),im);
+});
+zoom.addEventListener('click',function(e){if(e.target===zoom||e.target.id==='zoomx')closeZoom()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')closeZoom()});
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
